@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- uygulama açılırken bir an bembeyaz görünmesin diye zemin açık yeşilimsi -->
+    <style name="Theme.Plantify" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/pencere_zemini</item>
+    </style>
+</resources>

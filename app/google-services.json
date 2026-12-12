@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "7130493653",
+    "project_id": "plantify-ed071",
+    "storage_bucket": "plantify-ed071.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:7130493653:android:76f6671c4b70632d21285c",
+        "android_client_info": {
+          "package_name": "com.example.plantify"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCoboI5wZ4l07vH_OeHUK71rdf9DWfM7kQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

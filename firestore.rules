@@ -1,0 +1,91 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- Yardımcı kontroller ---
+    function girisYapti() {
+      return request.auth != null;
+    }
+    // Giriş yapan kişinin "kullanicilar" belgesi
+    function benim() {
+      return get(/databases/$(database)/documents/kullanicilar/$(request.auth.uid)).data;
+    }
+    // Hesap açık mı? (kendisi kapatmamış, admin dondurmamış ya da silmemiş)
+    function hesabiAcik() {
+      return girisYapti() && benim().aktif == true
+          && benim().donduruldu == false && benim().silindi == false;
+    }
+    function adminMi() {
+      return hesabiAcik() && benim().rol == 'admin';
+    }
+
+    // --- Kullanıcılar ---
+    match /kullanicilar/{kullaniciId} {
+      // Herkes kendi bilgisini, admin herkesinkini görür
+      allow read: if girisYapti() && (request.auth.uid == kullaniciId || adminMi());
+      // Kayıtta kişi kendi belgesini sadece "user" olarak açabilir (kendini admin yapamaz)
+      allow create: if girisYapti() && request.auth.uid == kullaniciId
+          && request.resource.data.rol == 'user'
+          && request.resource.data.aktif == true
+          && request.resource.data.donduruldu == false
+          && request.resource.data.silindi == false;
+      // Kişi kendi bilgisini (ad soyad, e-posta, üyeliği pasifleştirme) değiştirir
+      // ama rolüne, dondurma ve silme işaretine dokunamaz.
+      // Admin herkesin bilgisini değiştirir (dondurma ve silme dahil).
+      allow update: if adminMi()
+          || (girisYapti() && request.auth.uid == kullaniciId
+              && !request.resource.data.diff(resource.data).affectedKeys()
+                    .hasAny(['rol', 'donduruldu', 'silindi']));
+      // Belge silinmez, "silindi" olarak işaretlenir
+      allow delete: if false;
+    }
+
+    // --- Eski kullanıcı belgeleri ---
+    // Uygulamanın ilk sürümü kullanıcıları "users" koleksiyonuna yazıyordu.
+    // Eski kullanıcı ilk girişte adını buradan alıyor, sadece kendi belgesini okuyabilir.
+    match /users/{kullaniciId} {
+      allow read: if girisYapti() && request.auth.uid == kullaniciId;
+      allow write: if false;
+    }
+
+    // --- Ürünler ---
+    match /urunler/{urunId} {
+      allow read: if girisYapti();
+      allow create, delete: if adminMi();
+      // Admin her şeyi değiştirir. Kullanıcı sadece stoğu (adet) değiştirebilir:
+      // sipariş verince azalır, onaylanmamış siparişini iptal edince geri artar.
+      allow update: if adminMi()
+          || (hesabiAcik()
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['adet'])
+              && request.resource.data.adet >= 0);
+    }
+
+    // --- Ürün fotoğrafları (admin galeriden yükledi) ---
+    match /urun_gorselleri/{urunId} {
+      allow read: if girisYapti();
+      // Sadece admin yükler; fotoğraf 1 MB'tan küçük olmalı
+      allow create, update: if adminMi()
+          && request.resource.data.veri is bytes
+          && request.resource.data.veri.size() < 1000000;
+      // Ürün silinince ya da fotoğrafı değişince admin siler
+      allow delete: if adminMi();
+    }
+
+    // --- Siparişler ---
+    match /siparisler/{siparisId} {
+      // Kişi kendi siparişlerini, admin hepsini görür
+      allow read: if adminMi()
+          || (girisYapti() && resource.data.kullaniciId == request.auth.uid);
+      // Sipariş sadece kendi adına ve "bekliyor" durumunda verilir
+      allow create: if hesabiAcik()
+          && request.resource.data.kullaniciId == request.auth.uid
+          && request.resource.data.durum == 'bekliyor';
+      // Onaylamayı sadece admin yapar
+      allow update: if adminMi();
+      // Kişi sadece kendi onaylanmamış siparişini iptal edebilir (sipariş silinir)
+      allow delete: if adminMi()
+          || (hesabiAcik() && resource.data.kullaniciId == request.auth.uid
+              && resource.data.durum == 'bekliyor');
+    }
+  }
+}

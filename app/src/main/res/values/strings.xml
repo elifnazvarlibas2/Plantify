@@ -1,0 +1,208 @@
+<resources>
+    <!-- uygulamadaki bütün yazılar burada ekranlar stringResource ile okuyor -->
+    <string name="app_name">Plantify</string>
+
+    <!-- genel -->
+    <string name="geri">Geri</string>
+    <string name="kaydet">Kaydet</string>
+    <string name="vazgec">Vazgeç</string>
+    <string name="sil">Sil</string>
+    <string name="gonder">Gönder</string>
+    <string name="iptal_et">İptal et</string>
+    <string name="isimsiz">İsimsiz</string>
+
+    <!-- giriş ve kayıt -->
+    <string name="giris_alt_baslik">Bitkilerin en güzeli kapında</string>
+    <string name="kayit_alt_baslik">Yeni hesap oluştur</string>
+    <string name="eposta_ipucu">E-posta</string>
+    <string name="sifre_ipucu">Şifre</string>
+    <string name="sifre_tekrar_ipucu">Şifre (tekrar)</string>
+    <string name="ad_soyad_ipucu">Ad Soyad</string>
+    <string name="sifre_kurali">En az 6 karakter</string>
+    <string name="giris_butonu">Giriş Yap</string>
+    <string name="kayit_butonu">Kayıt Ol</string>
+    <string name="sifremi_unuttum">Şifremi unuttum</string>
+    <string name="zaten_hesabin_var_mi">Zaten hesabın var mı? Giriş yap</string>
+    <string name="toast_kayit_basarili">Kayıt başarılı, şimdi giriş yapabilirsin</string>
+    <string name="toast_sifre_sifirlama_gonderildi">Şifre sıfırlama bağlantısı e-postana gönderildi</string>
+    <string name="pasif_hesap_baslik">Üyeliğin pasif</string>
+    <string name="pasif_hesap_metin">Üyeliğini daha önce pasifleştirmişsin. Tekrar açmak ister misin?</string>
+    <string name="pasif_hesap_ac">Üyeliği aç</string>
+
+    <!-- form hataları -->
+    <string name="hata_eposta_bos">E-posta boş olamaz</string>
+    <string name="hata_eposta_gecersiz">Geçerli bir e-posta yaz</string>
+    <string name="hata_sifre_bos">Şifre boş olamaz</string>
+    <string name="hata_sifre_kisa">Şifre en az 6 karakter olmalı</string>
+    <string name="hata_sifreler_ayni_degil">Şifreler aynı değil</string>
+    <string name="hata_ad_soyad_bos">Ad soyad boş olamaz</string>
+    <string name="hata_ad_soyad_kisa">Ad soyad en az 3 harf olmalı</string>
+
+    <!-- firebase hataları -->
+    <string name="hata_eposta_kullanimda">Bu e-posta ile zaten bir hesap var</string>
+    <string name="hata_sifre_zayif">Şifre çok zayıf</string>
+    <string name="hata_eposta_veya_sifre_yanlis">E-posta veya şifre yanlış</string>
+    <string name="hata_mevcut_sifre_yanlis">Mevcut şifre yanlış</string>
+    <string name="hata_internet_yok">İnternet bağlantısı yok</string>
+    <string name="hata_cok_deneme">Çok fazla deneme yapıldı, biraz sonra tekrar dene</string>
+    <string name="hata_yetki_yok">Bu işlem için yetkin yok</string>
+    <string name="hata_bilinmeyen">Bir hata oluştu, tekrar dene</string>
+    <string name="hata_hesap_silindi">Bu hesap silinmiş</string>
+    <string name="hata_hesap_donduruldu">Bu hesap yönetici tarafından donduruldu</string>
+    <string name="hesap_pasif_soru">Üyeliğin pasif</string>
+    <string name="hata_admin_degil">Bu sayfayı sadece yöneticiler görebilir</string>
+
+    <!-- alt menü -->
+    <string name="menu_ana_sayfa">Ana Sayfa</string>
+    <string name="menu_sepetim">Sepetim</string>
+    <string name="menu_siparislerim">Siparişlerim</string>
+    <string name="menu_hesabim">Hesabım</string>
+
+    <!-- ana sayfa ve ürünler -->
+    <string name="hos_geldin">Hoş geldin, %s</string>
+    <string name="kategori_tumu">Tümü</string>
+    <string name="kategoride_urun_yok">Bu kategoride ürün yok</string>
+    <string name="urun_yok">Henüz satışta ürün yok</string>
+    <string name="urun_yok_admin_ipucu">Örnek ürünleri yükleyerek mağazayı doldurabilirsin</string>
+    <string name="ornek_urunleri_yukle">Örnek ürünleri yükle</string>
+    <string name="toast_ornek_urunler_yuklendi">Örnek ürünler yüklendi</string>
+    <string name="sepete_ekle">Sepete Ekle</string>
+    <string name="urun_tukendi">Tükendi</string>
+    <string name="toast_sepete_eklendi">%s sepete eklendi</string>
+    <string name="toast_stok_yetersiz">Stokta bu kadar ürün yok</string>
+
+    <!-- ürün detayı -->
+    <string name="urun_detay_baslik">Ürün Detayı</string>
+    <string name="urun_bulunamadi">Ürün bulunamadı</string>
+    <string name="stok_adedi">Stokta %d adet</string>
+    <string name="urun_aciklama_baslik">Açıklama</string>
+    <string name="urun_aciklama_yok">Bu ürün için açıklama yok</string>
+    <string name="sepette_adet">Sepetinde %d adet var</string>
+
+    <!-- sepet -->
+    <string name="sepet_bos">Sepetin boş</string>
+    <string name="alisverise_basla">Alışverişe başla</string>
+    <string name="birim_fiyat">Birim fiyat: %s</string>
+    <string name="sepetten_cikar">Sepetten çıkar</string>
+    <string name="adet_azalt">Adedi azalt</string>
+    <string name="adet_artir">Adedi artır</string>
+    <string name="toplam_etiketi">Toplam</string>
+    <string name="dolar_karsiligi">≈ %1$s USD (1 USD = %2$s TL)</string>
+    <string name="kur_yukleniyor">Dolar kuru yükleniyor…</string>
+    <string name="kur_alinamadi">Dolar kuru alınamadı</string>
+    <string name="siparisi_tamamla">Siparişi Tamamla</string>
+    <string name="toast_siparis_alindi">Siparişin alındı</string>
+    <string name="hata_siparis_stok_yetersiz">Sepetteki bazı ürünlerin stoğu yetmiyor</string>
+
+    <!-- siparişler -->
+    <string name="siparis_yok">Henüz siparişin yok</string>
+    <string name="siparis_no">Sipariş #%s</string>
+    <string name="siparis_durum_bekliyor">Onay bekliyor</string>
+    <string name="siparis_durum_onaylandi">Onaylandı</string>
+    <string name="siparis_urun_satiri">%1$s × %2$d</string>
+    <string name="siparisi_iptal_et">Siparişi iptal et</string>
+    <string name="siparis_iptal_soru">Bu sipariş iptal edilsin mi? Ürünler stoğa geri eklenecek.</string>
+    <string name="toast_siparis_iptal_edildi">Sipariş iptal edildi</string>
+
+    <!-- hesabım -->
+    <string name="rol_admin">Yönetici</string>
+    <string name="rol_user">Kullanıcı</string>
+    <string name="uye_tarihi">Üyelik tarihi: %s</string>
+    <string name="yonetim_paneli">Yönetim Paneli</string>
+    <string name="bilgileri_guncelle">Bilgilerimi güncelle</string>
+    <string name="toast_bilgiler_kaydedildi">Bilgilerin kaydedildi</string>
+    <string name="hesap_ayarlari">Hesap ayarları</string>
+    <string name="eposta_degistir">E-postamı değiştir</string>
+    <string name="eposta_degistir_aciklama">Yeni adresine doğrulama bağlantısı gönderilecek. Bağlantıya tıklayınca e-postan değişir.</string>
+    <string name="yeni_eposta">Yeni e-posta</string>
+    <string name="mevcut_sifre">Mevcut şifre</string>
+    <string name="toast_eposta_dogrulama_gonderildi">Doğrulama bağlantısı %s adresine gönderildi</string>
+    <string name="sifre_degistir">Şifremi değiştir</string>
+    <string name="yeni_sifre">Yeni şifre</string>
+    <string name="toast_sifre_degisti">Şifren değiştirildi</string>
+    <string name="sifre_sifirla">Şifre sıfırlama e-postası gönder</string>
+    <string name="toast_sifre_sifirlama_hesap">Sıfırlama bağlantısı %s adresine gönderildi</string>
+    <string name="cikis_yap">Çıkış Yap</string>
+    <string name="uyeligi_pasiflestir">Üyeliğimi pasifleştir</string>
+    <string name="pasiflestir_onay_metin">Üyeliğin pasifleşecek ve çıkış yapılacak. Tekrar giriş yaptığında üyeliğini açabilirsin.</string>
+    <string name="pasiflestir">Pasifleştir</string>
+    <string name="toast_uyelik_pasiflestirildi">Üyeliğin pasifleştirildi</string>
+
+    <!-- hava durumu -->
+    <string name="hava_baslik">Kocaeli hava durumu</string>
+    <string name="hava_satiri">%1$s °C · %2$s · Rüzgâr %3$s km/sa</string>
+    <string name="hava_yukleniyor">Hava durumu yükleniyor…</string>
+    <string name="hava_alinamadi">Hava durumu alınamadı</string>
+    <string name="hava_acik">Açık</string>
+    <string name="hava_parcali_bulutlu">Parçalı bulutlu</string>
+    <string name="hava_sisli">Sisli</string>
+    <string name="hava_ciseliyor">Çiseliyor</string>
+    <string name="hava_yagmurlu">Yağmurlu</string>
+    <string name="hava_karli">Karlı</string>
+    <string name="hava_saganak">Sağanak yağış</string>
+    <string name="hava_kar_saganagi">Kar sağanağı</string>
+    <string name="hava_firtina">Fırtına</string>
+    <string name="hava_bilinmiyor">Bilinmiyor</string>
+
+    <!-- yönetim paneli -->
+    <string name="admin_urunler">Ürün Yönetimi</string>
+    <string name="admin_kullanicilar">Kullanıcı Yönetimi</string>
+    <string name="admin_siparisler">Sipariş Yönetimi</string>
+    <string name="admin_yedek_al">Yedek al</string>
+    <string name="admin_ozet_urun">ürün</string>
+    <string name="admin_ozet_kullanici">kullanıcı</string>
+    <string name="admin_ozet_bekleyen">bekleyen sipariş</string>
+    <string name="admin_kutu_urunler">Ürünler</string>
+    <string name="admin_kutu_kullanicilar">Kullanıcılar</string>
+    <string name="admin_kutu_siparisler">Siparişler</string>
+    <string name="admin_yedek_kisa">JSON olarak İndirilenler\'e</string>
+    <string name="toast_yedek_alindi">Yedek kaydedildi: %s</string>
+    <string name="hata_yedek_kaydedilemedi">Yedek dosyası kaydedilemedi</string>
+
+    <!-- ürün yönetimi -->
+    <string name="admin_yeni_urun">Yeni Ürün</string>
+    <string name="admin_urun_duzenle">Ürünü Düzenle</string>
+    <string name="admin_urun_satiri">%1$s · %2$s · Stok: %3$d</string>
+    <string name="admin_satista">Satışta</string>
+    <string name="admin_satista_degil">Satışta değil</string>
+    <string name="hata_stok_yok_satisa_sunulamaz">Stoğu 0 olan ürün satışa sunulamaz</string>
+    <string name="urun_formu_kategori">Kategori</string>
+    <string name="urun_formu_ad">Ürün adı</string>
+    <string name="urun_formu_aciklama">Açıklama</string>
+    <string name="urun_formu_fiyat">Fiyat (TL)</string>
+    <string name="urun_formu_adet">Stok adedi</string>
+    <string name="urun_formu_satista_aciklama">Kapalıysa ürün mağazada görünmez</string>
+    <string name="urun_formu_fotograf">Fotoğraf</string>
+    <string name="urun_formu_fotograf_yok">Fotoğraf yok</string>
+    <string name="hata_urun_ad_bos">Ürün adı boş olamaz</string>
+    <string name="hata_urun_fiyat">Geçerli bir fiyat yaz</string>
+    <string name="hata_urun_adet">Geçerli bir adet yaz</string>
+    <string name="toast_urun_kaydedildi">Ürün kaydedildi</string>
+    <string name="admin_urunu_sil">Ürünü sil</string>
+    <string name="admin_urun_sil_soru">%s silinsin mi? Bu işlem geri alınamaz.</string>
+    <string name="toast_urun_silindi">Ürün silindi</string>
+
+    <!-- kullanıcı yönetimi -->
+    <string name="admin_kullanici_yok">Kullanıcı yok</string>
+    <string name="admin_sen">(sen)</string>
+    <string name="admin_ad_duzenle">Adı düzenle</string>
+    <string name="admin_admin_yap">Yönetici yap</string>
+    <string name="admin_kullanici_yap">Kullanıcı yap</string>
+    <string name="admin_dondur">Dondur</string>
+    <string name="admin_dondurmayi_kaldir">Dondurmayı kaldır</string>
+    <string name="admin_silmeyi_geri_al">Silmeyi geri al</string>
+    <string name="admin_durum_donduruldu">Donduruldu</string>
+    <string name="admin_durum_silindi">Silindi</string>
+    <string name="admin_durum_pasif">Pasif</string>
+    <string name="admin_kullanici_sil">Kullanıcıyı sil</string>
+    <string name="admin_kullanici_sil_soru">%s silinsin mi? Bu kişi artık giriş yapamaz, istersen sonra geri alabilirsin.</string>
+    <string name="toast_kullanici_guncellendi">Kullanıcı güncellendi</string>
+
+    <!-- sipariş yönetimi -->
+    <string name="admin_siparis_yok">Henüz sipariş yok</string>
+    <string name="admin_siparis_musteri">Müşteri: %s</string>
+    <string name="admin_siparis_onayla">Siparişi onayla</string>
+    <string name="toast_siparis_onaylandi">Sipariş onaylandı</string>
+    <string name="hata_fotograf_okunamadi">Fotoğraf okunamadı ya da çok büyük</string>
+    <string name="urun_formu_galeriden_sec">Galeriden seç</string>
+</resources>

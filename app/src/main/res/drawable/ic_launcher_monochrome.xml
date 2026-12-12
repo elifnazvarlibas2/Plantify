@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tematik ikon için tek renkli filiz -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- hafif kavisli gövde -->
+    <path
+        android:pathData="M54,77 C54,69 52.5,61 55,53"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round" />
+    <!-- toprak çizgisi -->
+    <path
+        android:pathData="M45,77.5 L63,77.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+    <!-- sol yaprak -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,58 C54.4,50.2 45.4,45.3 34,47 C38.6,57.5 47.6,62.5 54,58 Z" />
+    <!-- sağ yaprak biraz daha büyük -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M55,53 C63.5,56.9 72.5,49.3 75,36 C61.5,36.3 52.5,44 55,53 Z" />
+</vector>
